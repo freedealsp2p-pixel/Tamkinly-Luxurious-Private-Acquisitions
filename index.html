@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0F0F">
+    
+    <!-- SEO & METADATA -->
+    <title>Tamkinly+ | Private Luxury Acquisitions</title>
+    <meta name="description" content="Curated high-ticket luxury for HNWI – Rolex, Hermès, Patek. Private allocations and market intelligence.">
+    <meta name="keywords" content="luxury acquisitions, rare watches, hermes birkin, patek philippe, investment grade assets, private shopping">
+    <meta name="author" content="Tamkinly+">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tamkinly.com">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tamkinly+ | Private Acquisitions">
+    <meta property="og:description" content="Access the unavailable. Private sourcing for the global elite.">
+    <meta property="og:url" content="https://tamkinly.com">
+
+    <!-- DYNAMIC FAVICON (Gold T on Black) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230F0F0F'/><text x='50' y='80' font-family='serif' font-style='italic' font-size='80' fill='%23D4AF37' text-anchor='middle'>T</text></svg>">
+
+    <!-- PERFORMANCE: PRECONNECTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://images.unsplash.com">
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- LIGHTWEIGHT STACK -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+    <!-- CONFIG -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#0F0F0F',
+                        'brand-dark': '#050505',
+                        'brand-cream': '#F5F2ED',
+                        'brand-green': '#0A3C2C',
+                        'brand-gold': '#D4AF37',
+                        'brand-gold-light': '#E5C558',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .fade-in { opacity: 0; animation: fadeIn 0.8s ease-out forwards; }
+        .fade-in-up { opacity: 0; animation: fadeInUp 0.8s ease-out forwards; }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0F0F0F; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* Typography Fixes */
+        .golden-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            line-height: 1.1;
+            color: #D4AF37;
+            letter-spacing: -0.03em;
+            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Navbar Dropdown */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            top: 100%;
+            margin-top: 1.5rem;
+            background-color: #0F0F0F;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1.5rem 0;
+            min-width: 200px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            z-index: 60;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        /* Bridge to prevent menu closing */
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -1.5rem;
+            left: 0;
+            width: 100%;
+            height: 1.5rem;
+        }
+        .group:hover .dropdown-menu { 
+            display: block; 
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        [x-cloak] { display: none !important; }
+    </style>
+
+    <!-- SCHEMA.ORG JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LuxuryService",
+      "name": "Tamkinly+",
+      "url": "https://tamkinly.com",
+      "description": "Private luxury acquisitions and market intelligence for HNWI.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "Inquire",
+        "availability": "https://schema.org/LimitedAvailability"
+      }
+    }
+    </script>
+</head>
+<body class="bg-brand-black text-brand-cream font-sans antialiased overflow-x-hidden selection:bg-brand-gold selection:text-brand-black"
+      x-data="{ 
+          mobileMenu: false,
+          activeTab: 'home',
+          adminOpen: false,
+          adminPass: '',
+          isAdmin: localStorage.getItem('isAdmin') === 'true',
+          products: [],
+          services: [],
+          scrolled: false,
+          searchOpen: false,
+          searchQuery: '',
+          aboutOpen: false,
+          contactOpen: false,
+          inquireUrl: 'https://forms.gle/6URxBABSzYBpbQ6q7',
+          waitlistUrl: 'https://forms.gle/ifPNUbAW9x1z7sR48',
+          
+          async init() {
+             try {
+                 const response = await fetch('data.json');
+                 const data = await response.json();
+                 this.products = data.products || [];
+                 this.services = data.services || [];
+             } catch (e) {
+                 console.error('Data load failed', e);
+             }
+             
+             window.addEventListener('scroll', () => {
+                 this.scrolled = window.scrollY > 50;
+             });
+          },
+          
+          loginAdmin() {
+              if(this.adminPass === 'admin') {
+                  this.isAdmin = true;
+                  localStorage.setItem('isAdmin', 'true');
+                  this.adminPass = '';
+              }
+          },
+          
+          scrollToFooter() {
+              document.querySelector('footer').scrollIntoView({ behavior: 'smooth' });
+          },
+
+          get filteredProducts() {
+              if (this.searchQuery === '') return this.products;
+              return this.products.filter(item => item.name.toLowerCase().includes(this.searchQuery.toLowerCase()));
+          }
+      }" x-init="init()" x-cloak>
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-700 ease-in-out border-b border-transparent"
+         :class="scrolled ? 'bg-brand-black/90 backdrop-blur-md border-white/5 py-4 shadow-2xl' : 'bg-transparent py-8'">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center relative">
+            
+            <!-- LOGO (TOP LEFT) -->
+            <div class="z-50 relative">
+                <button @click="activeTab = 'home'; window.scrollTo(0,0)" 
+                        class="font-serif italic text-2xl md:text-3xl text-brand-gold hover:text-brand-gold-light transition-colors duration-500 tracking-tight relative group">
+                    Tamkinly+
+                    <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-brand-gold opacity-50 transition-all duration-500 group-hover:w-full"></span>
+                </button>
+            </div>
+
+            <!-- DESKTOP MENU (TOP RIGHT) -->
+            <div class="hidden md:flex items-center gap-10 text-[11px] tracking-[0.2em] uppercase font-sans font-medium text-brand-cream">
+                <!-- Home Dropdown -->
+                <div class="relative group h-full">
+                    <button @click="activeTab = 'home'; window.scrollTo(0,0)" 
+                            class="flex items-center gap-1 py-2 transition-colors duration-300"
+                            :class="activeTab === 'home' ? 'text-brand-gold' : 'text-brand-cream hover:text-brand-gold'">
+                        Home <span class="text-[8px] opacity-70 ml-1 transition-transform duration-300 group-hover:rotate-180">▼</span>
+                    </button>
+                    <div class="dropdown-menu">
+                         <button @click="searchOpen = true" class="w-full text-left px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Search</button>
+                         <button @click="aboutOpen = true" class="w-full text-left px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">About</button>
+                         <button @click="contactOpen = true" class="w-full text-left px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Contact</button>
+                    </div>
+                </div>
+
+                <!-- Products Dropdown -->
+                <div class="relative group h-full">
+                    <button @click="activeTab = 'products'; window.scrollTo(0,0)" 
+                            class="flex items-center gap-1 py-2 transition-colors duration-300" 
+                            :class="activeTab === 'products' ? 'text-brand-gold' : 'text-brand-cream hover:text-brand-gold'">
+                        Products <span class="text-[8px] opacity-70 ml-1 transition-transform duration-300 group-hover:rotate-180">▼</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" @click.prevent="activeTab = 'products'; window.scrollTo(0,0)" class="block px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Rolex</a>
+                        <a href="#" @click.prevent="activeTab = 'products'; window.scrollTo(0,0)" class="block px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Hermès</a>
+                        <a href="#" @click.prevent="activeTab = 'products'; window.scrollTo(0,0)" class="block px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Patek Philippe</a>
+                    </div>
+                </div>
+
+                <!-- Services Dropdown -->
+                <div class="relative group h-full">
+                    <button @click="activeTab = 'services'; window.scrollTo(0,0)" 
+                            class="flex items-center gap-1 py-2 transition-colors duration-300" 
+                            :class="activeTab === 'services' ? 'text-brand-gold' : 'text-brand-cream hover:text-brand-gold'">
+                        Services <span class="text-[8px] opacity-70 ml-1 transition-transform duration-300 group-hover:rotate-180">▼</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="#" @click.prevent="activeTab = 'services'; window.scrollTo(0,0)" class="block px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Acquisitions</a>
+                        <a href="#" @click.prevent="activeTab = 'services'; window.scrollTo(0,0)" class="block px-8 py-3 text-[10px] tracking-widest text-gray-400 hover:text-brand-gold hover:bg-white/5 transition duration-300 border-l-2 border-transparent hover:border-brand-gold">Market Intelligence</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden text-brand-gold p-2 hover:bg-white/5 rounded transition-colors z-50" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div x-show="mobileMenu" 
+             x-transition:enter="transition ease-out duration-500"
+             x-transition:enter-start="opacity-0 -translate-y-10"
+             x-transition:enter-end="opacity-100 translate-y-0"
+             class="fixed inset-0 bg-brand-black/98 backdrop-blur-xl z-40 flex flex-col items-center justify-center"
+             style="display:none;">
+             
+             <button @click="mobileMenu = false" class="absolute top-8 right-8 text-brand-gold p-2 text-2xl opacity-80">✕</button>
+             
+             <div class="flex flex-col items-center gap-8 text-center w-full">
+                 <button @click="activeTab = 'home'; mobileMenu=false" class="font-serif italic text-4xl text-brand-gold">Home</button>
+                 <div class="flex flex-col gap-4 text-sm tracking-widest text-gray-400">
+                     <button @click="searchOpen=true; mobileMenu=false">Search</button>
+                     <button @click="aboutOpen=true; mobileMenu=false">About</button>
+                     <button @click="contactOpen=true; mobileMenu=false">Contact</button>
+                 </div>
+                 <button @click="activeTab = 'products'; mobileMenu=false" class="font-serif italic text-4xl text-brand-cream mt-4">Products</button>
+                 <button @click="activeTab = 'services'; mobileMenu=false" class="font-serif italic text-4xl text-brand-cream">Services</button>
+             </div>
+        </div>
+    </nav>
+
+    <!-- SEARCH OVERLAY -->
+    <div x-show="searchOpen" class="fixed inset-0 z-[100] bg-brand-black/95 backdrop-blur-xl flex flex-col items-center pt-32 px-6"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         style="display: none;">
+         
+         <button @click="searchOpen = false" class="absolute top-8 right-8 text-brand-gold text-4xl font-light hover:rotate-90 transition duration-500">×</button>
+         
+         <div class="w-full max-w-2xl relative group">
+             <input x-model="searchQuery" type="text" placeholder="SEARCH ARCHIVES..." 
+                    class="w-full bg-transparent border-b border-brand-gold/30 py-4 text-2xl md:text-4xl font-serif italic text-brand-cream placeholder-brand-gold/20 focus:border-brand-gold outline-none text-center transition-all duration-500">
+         </div>
+         
+         <div class="mt-12 w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 overflow-y-auto max-h-[60vh]">
+             <template x-for="item in filteredProducts" :key="item.name">
+                 <div class="flex items-center gap-4 p-4 hover:bg-white/5 transition cursor-pointer border border-transparent hover:border-brand-gold/20"
+                      @click="searchOpen = false; activeTab = 'products'; window.scrollTo(0,0)">
+                     <img :src="item.image" class="w-16 h-16 object-cover grayscale opacity-80">
+                     <div class="text-left">
+                         <p class="text-brand-gold font-serif text-lg" x-text="item.name"></p>
+                         <p class="text-[10px] uppercase tracking-widest text-gray-500" x-text="item.available ? 'Available' : 'Waitlist'"></p>
+                     </div>
+                 </div>
+             </template>
+             <div x-show="searchQuery && filteredProducts.length === 0" class="col-span-2 text-center text-gray-500 tracking-widest text-sm mt-10">
+                 NO RESULTS FOUND IN PRIVATE ARCHIVES
+             </div>
+         </div>
+    </div>
+
+    <!-- ABOUT MODAL -->
+    <div x-show="aboutOpen" class="fixed inset-0 z-[100] bg-brand-black/98 backdrop-blur-sm flex items-center justify-center p-6"
+         x-transition.opacity style="display: none;" @click.self="aboutOpen = false">
+         <div class="max-w-3xl w-full bg-brand-dark border border-brand-gold/10 p-8 md:p-16 relative overflow-y-auto max-h-[90vh] shadow-2xl">
+             <button @click="aboutOpen = false" class="absolute top-6 right-6 text-gray-500 hover:text-brand-gold transition text-2xl">×</button>
+             
+             <div class="text-center space-y-8">
+                 <h2 class="font-serif italic text-4xl md:text-5xl text-brand-gold">Quiet Luxury, Refined Details</h2>
+                 <div class="w-16 h-px bg-brand-gold/50 mx-auto"></div>
+                 
+                 <div class="text-brand-cream/80 font-light leading-relaxed space-y-6 text-sm md:text-base tracking-wide text-justify">
+                     <p><strong class="text-brand-gold font-normal">Our Philosophy: Quality First, Always Refined.</strong> At Tamkinly, we believe that true luxury resides in the everyday details we curate for ourselves. We are here not just to offer products, but to deliver a balanced and elevated lifestyle.</p>
+                     <p>Our core mission is to offer meticulously selected luxury goods that grant our clients a lasting sense of distinction, comfort, and serene sophistication. We reject visual noise and ostentation. Instead, we embrace <span class="italic text-white">Understated Opulence</span>: luxury without extravagance, where the quality speaks for itself.</p>
+                     <div class="grid md:grid-cols-3 gap-6 py-6 text-center border-y border-white/5">
+                         <div><h4 class="text-brand-gold uppercase tracking-widest text-xs mb-2">Excellence</h4><p class="text-xs text-gray-500">Premium, high-quality products that endure.</p></div>
+                         <div><h4 class="text-brand-gold uppercase tracking-widest text-xs mb-2">Authenticity</h4><p class="text-xs text-gray-500">Genuine taste, tailored to refined preferences.</p></div>
+                         <div><h4 class="text-brand-gold uppercase tracking-widest text-xs mb-2">Privacy</h4><p class="text-xs text-gray-500">Professional communication and discretion.</p></div>
+                     </div>
+                     <p class="text-center italic text-brand-gold/80">“Luxury That Empowers.”</p>
+                 </div>
+             </div>
+         </div>
+    </div>
+
+    <!-- CONTACT MODAL -->
+    <div x-show="contactOpen" class="fixed inset-0 z-[100] bg-brand-black/98 backdrop-blur-sm flex items-center justify-center p-6"
+         x-transition.opacity style="display: none;" @click.self="contactOpen = false">
+         <div class="max-w-lg w-full bg-brand-dark border border-brand-gold/10 p-8 md:p-12 relative shadow-2xl">
+             <button @click="contactOpen = false" class="absolute top-6 right-6 text-gray-500 hover:text-brand-gold transition text-2xl">×</button>
+             
+             <div class="text-center mb-10">
+                 <h3 class="font-serif italic text-3xl text-brand-gold mb-2">Discreet Attention</h3>
+                 <p class="text-[10px] uppercase tracking-[0.3em] text-gray-500">Elevated Service</p>
+             </div>
+             
+             <div class="space-y-6 text-sm font-light text-gray-400 text-center mb-8">
+                 <p>We value our discerning clients' questions and are committed to providing support that befits your refined taste. Whether your request is about a specific product, a bespoke order, or a consultation, the Tamkinly team is honored to serve you.</p>
+                 <p class="text-brand-gold">We endeavor to respond to all inquiries within 24 business hours.</p>
+             </div>
+
+             <a :href="inquireUrl" target="_blank" class="block w-full text-center py-4 border border-brand-gold/30 text-brand-gold text-[10px] uppercase tracking-[0.25em] hover:bg-brand-gold hover:text-black transition duration-500">
+                 Open Secure Inquiry Form
+             </a>
+         </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="relative w-full">
+        
+        <!-- SECTION: HOME -->
+        <section x-show="activeTab === 'home'" 
+                 x-transition:enter="transition ease-out duration-700"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 class="min-h-screen flex flex-col items-center justify-center bg-brand-black relative overflow-hidden text-center px-4 pt-20">
+             
+             <!-- Background Effect -->
+             <div class="absolute inset-0 z-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+             <div class="absolute inset-0 z-0 bg-gradient-radial from-brand-gold/5 to-transparent opacity-40 pointer-events-none"></div>
+             
+             <!-- Content -->
+             <div class="relative z-10 flex flex-col items-center max-w-5xl mx-auto">
+                 <h1 class="golden-title mb-10 fade-in-up">Tamkinly+</h1>
+                 
+                 <div class="space-y-6 fade-in-up delay-200">
+                     <div class="h-px w-16 bg-brand-gold/50 mx-auto mb-6"></div>
+                     <p class="font-cinzel text-[10px] md:text-xs tracking-[0.4em] text-brand-cream uppercase leading-relaxed">Private Allocations & Market Intelligence</p>
+                     <p class="font-cinzel text-[10px] md:text-xs tracking-[0.4em] text-brand-gold uppercase opacity-80">From Anywhere In The World</p>
+                 </div>
+
+                 <button @click="activeTab = 'products'; window.scrollTo(0,0)" 
+                         class="mt-20 px-12 py-4 border border-brand-gold/50 text-brand-gold text-[10px] uppercase tracking-[0.25em] hover:bg-brand-gold hover:text-brand-black transition-all duration-500 fade-in-up delay-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]">
+                     Request Access
+                 </button>
+             </div>
+        </section>
+
+        <!-- SECTION: PRODUCTS -->
+        <section x-show="activeTab === 'products'" 
+                 x-transition:enter="transition ease-out duration-700"
+                 x-transition:enter-start="opacity-0 transform scale-95"
+                 x-transition:enter-end="opacity-100 transform scale-100"
+                 class="bg-brand-black min-h-screen pt-32 pb-24 px-6" 
+                 style="display:none;">
+            
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-24">
+                    <h2 class="font-serif italic text-5xl md:text-6xl text-brand-gold mb-6 fade-in">The Vault</h2>
+                    <p class="text-[10px] uppercase tracking-[0.4em] text-gray-400 fade-in delay-100">Strictly Allocated · Members Only</p>
+                </div>
+
+                <!-- Grid Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+                    <template x-for="(item, index) in products" :key="item.name">
+                        <article class="group fade-in-up" :style="`animation-delay: ${index * 100}ms`">
+                            <div class="relative aspect-[4/5] overflow-hidden mb-8 border border-white/5 group-hover:border-brand-gold/30 transition duration-700 bg-brand-dark">
+                                <!-- Image -->
+                                <img :src="item.image" :alt="item.name" loading="lazy" class="w-full h-full object-cover opacity-80 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition duration-700 transform group-hover:scale-105">
+                                
+                                <!-- Status Badge -->
+                                <div class="absolute top-0 right-0 p-4">
+                                    <span class="px-3 py-1.5 text-[9px] uppercase tracking-widest border backdrop-blur-sm transition-colors duration-300"
+                                          :class="item.available 
+                                            ? 'text-brand-cream border-brand-green bg-brand-green/80' 
+                                            : 'text-brand-gold border-brand-gold bg-black/80'">
+                                        <span x-text="item.available ? 'Available' : 'Allocated'"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center space-y-3">
+                                <h3 class="font-serif text-2xl text-brand-cream group-hover:text-brand-gold transition duration-300" x-text="item.name"></h3>
+                                <p class="text-brand-gold text-xs tracking-widest font-light opacity-90" x-text="item.available ? item.price : 'Waitlist Only'"></p>
+                                
+                                <div class="pt-4">
+                                    <!-- Button Logic: Link if available, Scroll if waitlist -->
+                                    <template x-if="item.available">
+                                        <a :href="inquireUrl" target="_blank" 
+                                           class="inline-block text-[9px] uppercase tracking-[0.25em] border-b border-white/20 hover:border-brand-gold pb-1 transition-all duration-300 text-white hover:text-brand-gold">
+                                            Inquire Privately
+                                        </a>
+                                    </template>
+                                    <template x-if="!item.available">
+                                        <button @click="scrollToFooter()" 
+                                                class="text-[9px] uppercase tracking-[0.25em] border-b border-white/20 hover:border-brand-gold pb-1 transition-all duration-300 text-gray-500 hover:text-gray-300">
+                                            Join Waitlist
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                        </article>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SERVICES -->
+        <section x-show="activeTab === 'services'" 
+                 x-transition:enter="transition ease-out duration-700"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 class="bg-brand-cream min-h-screen pt-32 pb-24 px-6" 
+                 style="display:none;">
+            
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-24">
+                    <h2 class="font-serif italic text-5xl md:text-6xl text-brand-black mb-6 fade-in">Elite Services</h2>
+                    <div class="w-24 h-px bg-brand-gold mx-auto fade-in delay-100"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-12">
+                    <template x-for="(service, index) in services" :key="service.name">
+                        <div class="text-center group cursor-pointer fade-in-up" :style="`animation-delay: ${index * 150}ms`">
+                            <div class="aspect-[3/4] overflow-hidden mb-8 relative bg-black shadow-xl">
+                                <div class="absolute inset-0 bg-brand-gold/10 z-10 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                                <img :src="service.image" :alt="service.name" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition duration-1000 ease-out">
+                            </div>
+                            <h3 class="font-serif text-2xl text-brand-black group-hover:text-brand-gold transition duration-300 mb-3" x-text="service.name"></h3>
+                            <p class="text-brand-black/60 text-sm font-light leading-relaxed mb-6 max-w-xs mx-auto" x-text="service.description"></p>
+                            
+                            <template x-if="service.available">
+                                <a :href="inquireUrl" target="_blank" class="inline-block text-[10px] uppercase tracking-[0.2em] text-brand-black border-b border-black/10 hover:border-brand-gold hover:text-brand-gold transition pb-1">
+                                    Inquire Privately
+                                </a>
+                            </template>
+                            <template x-if="!service.available">
+                                <button @click="scrollToFooter()" class="text-[10px] uppercase tracking-[0.2em] text-gray-500 border-b border-transparent hover:text-brand-black transition pb-1">
+                                    Join Waitlist
+                                </button>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black text-brand-cream border-t border-white/5 pt-32 pb-16 relative z-10">
+        <div class="max-w-xl mx-auto px-6 flex flex-col items-center text-center">
+            
+            <!-- WAITLIST BUTTON -->
+            <div class="w-full mb-20">
+                <h4 class="font-serif italic text-3xl mb-3 text-brand-gold">Join the 0.1%</h4>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-gray-500 mb-10">Private Market Intelligence</p>
+                
+                <a :href="waitlistUrl" target="_blank" 
+                   class="inline-block px-10 py-4 border border-brand-gold text-brand-gold text-[11px] uppercase tracking-[0.3em] hover:bg-brand-gold hover:text-black transition-all duration-500 hover:shadow-[0_0_30px_rgba(212,175,55,0.2)]">
+                    Join the Private List
+                </a>
+            </div>
+
+            <div class="flex gap-6 text-gray-500 mb-8">
+                <span class="text-[9px] uppercase tracking-widest cursor-default hover:text-white transition duration-300">Conditions</span>
+                <span class="text-[9px] uppercase tracking-widest cursor-default hover:text-white transition duration-300">Privacy</span>
+                <span class="text-[9px] uppercase tracking-widest cursor-default hover:text-white transition duration-300">Terms</span>
+            </div>
+            
+            <p class="text-[10px] text-gray-600 font-serif italic">© Tamkinly+ 2025 All rights reserved</p>
+
+            <button @click="adminOpen = true" class="mt-12 text-[9px] uppercase tracking-widest text-gray-900 hover:text-brand-gold/50 transition">Admin</button>
+        </div>
+    </footer>
+
+    <!-- ADMIN MODAL -->
+    <div x-show="adminOpen" class="fixed inset-0 z-[110] flex items-center justify-center bg-black/98" style="display: none;" x-transition.opacity>
+        <div class="bg-brand-cream p-10 w-full max-w-sm text-center shadow-2xl border border-brand-gold/20" @click.away="adminOpen = false">
+             <h2 class="font-serif text-2xl text-brand-black mb-6 italic">Restricted Access</h2>
+             <template x-if="!isAdmin">
+                <div class="space-y-4">
+                    <input type="password" x-model="adminPass" placeholder="ACCESS KEY" class="w-full p-3 bg-white border border-gray-200 text-xs tracking-widest text-center outline-none focus:border-brand-gold transition">
+                    <button @click="loginAdmin" class="w-full bg-brand-black text-brand-gold py-3 text-[10px] uppercase tracking-[0.2em] hover:bg-brand-green transition">Enter</button>
+                </div>
+             </template>
+             <template x-if="isAdmin">
+                 <div class="space-y-4">
+                     <p class="text-xs text-brand-green font-medium tracking-widest">SYSTEM ACTIVE</p>
+                     <p class="text-[10px] text-gray-500">Edit data.json to update inventory.</p>
+                     <button @click="adminOpen = false" class="text-[9px] uppercase tracking-widest underline">Close</button>
+                 </div>
+             </template>
+        </div>
+    </div>
+</body>
+</html>
